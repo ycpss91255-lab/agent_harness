@@ -182,6 +182,9 @@ script/setup-memory-link.sh --dry-run    # 先看會做什麼
 
 `verify-agents.sh` 進不了 CI 就是因為最後那欄 —— 它要真的叫起三個 agent。
 
+`main` 啟用 merge queue（ycpss91255-lab/.github#67）：PR 以 `gh pr merge <n> --merge` 加入佇列，
+`script/ci/ci.sh` 會在 merge_group 事件再跑一次，通過才進 main。
+
 ### `script/ci/ci.sh` —— PR 的守門員
 
 ```bash
